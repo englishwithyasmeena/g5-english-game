@@ -136,7 +136,7 @@ input:focus{border-color:var(--brand)}
       <div style="font-size:64px;line-height:1.1">🎯📚</div>
       <h1>لعبة الإنجليزي</h1>
       <p class="sub">الصف الخامس الابتدائي · الترم الأول</p>
-      <p class="sub" style="margin-bottom:14px">كل طالبة على جهازها — المعلمة تفتح غرفة والبنات يدخلوا بكود الغرفة</p>
+      <p class="sub" style="margin-bottom:14px">كل لاعب على جهازه — المعلم/المعلمة يفتح غرفة والطلاب يدخلوا بكود الغرفة</p>
       <button class="btn primary big" id="go-create">🎮 إنشاء لعبة</button>
       <button class="btn big" id="go-join">🚪 دخول لعبة بكود</button>
     </div>
@@ -146,7 +146,7 @@ input:focus{border-color:var(--brand)}
   <section class="screen" id="s-create">
     <div class="card">
       <h2>🎮 لعبة جديدة</h2>
-      <label>عدد اللاعبات</label>
+      <label>عدد اللاعبين</label>
       <div class="chips" id="chips-players">
         <button class="chip" data-n="2">٢</button>
         <button class="chip" data-n="3">٣</button>
@@ -155,7 +155,7 @@ input:focus{border-color:var(--brand)}
         <button class="chip" data-n="6">٦</button>
       </div>
       <div class="card" style="background:#fff8ea;box-shadow:none;margin:14px 0 0;padding:14px">
-        <div style="font-weight:800;font-size:20px" id="create-note">١٢٠ سؤال — ٤٠ لكل طالبة</div>
+        <div style="font-weight:800;font-size:20px" id="create-note">١٢٠ سؤال — ٤٠ لكل لاعب</div>
         <div class="note">الأسئلة بتتوزع بالتساوي، وكل لعبة أسئلتها مختلفة.</div>
       </div>
       <div class="err" id="create-err"></div>
@@ -169,27 +169,27 @@ input:focus{border-color:var(--brand)}
     <div class="card" style="text-align:center">
       <p class="sub" style="margin:0">كود الغرفة</p>
       <div style="font-size:52px;font-weight:900;letter-spacing:12px;direction:ltr;color:#ff6f4d" id="room-code">----</div>
-      <p class="sub" id="room-hint">قولي للبنات يفتحوا اللينك ويكتبوا الكود</p>
+      <p class="sub" id="room-hint">قول للطلاب يفتحوا اللينك ويكتبوا الكود</p>
       <button class="btn ghost" id="copy-link">📋 انسخ لينك المشاركة</button>
       <p class="note" id="room-link" style="direction:ltr;word-break:break-all;font-size:13px"></p>
     </div>
     <div class="card">
-      <h2 style="font-size:19px">👧 اللاعبات <span class="pill" id="joined-count">٠ من ٦</span></h2>
+      <h2 style="font-size:19px">👥 اللاعبين <span class="pill" id="joined-count">٠ من ٦</span></h2>
       <ul class="players" id="players-list"></ul>
-      <p class="note" id="wait-note">في انتظار الباقي…</p>
+      <p class="note" id="wait-note">في انتظار باقي اللاعبين…</p>
       <button class="btn primary big" id="do-start" disabled>ابدأ اللعبة ▶️</button>
-      <p class="note" id="start-note">اللعبة تبدأ لما تدوسي «ابدأ» — لازم لاعبتين على الأقل.</p>
+      <p class="note" id="start-note">اللعبة تبدأ لما تدوس «ابدأ» — لازم لاعبين على الأقل.</p>
     </div>
   </section>
 
-  <!-- ===== دخول طالبة ===== -->
+  <!-- ===== دخول لاعب ===== -->
   <section class="screen" id="s-join">
     <div class="card">
       <h2>🚪 دخول اللعبة</h2>
       <label>كود الغرفة</label>
       <input id="join-code" class="code-input" inputmode="numeric" maxlength="4" placeholder="1234">
       <label>اسمك</label>
-      <input id="join-name" placeholder="اكتبي اسمك" maxlength="20">
+      <input id="join-name" placeholder="اكتب اسمك" maxlength="20">
       <div class="err" id="join-err"></div>
       <button class="btn primary big" id="do-join">دخول ✅</button>
       <button class="btn ghost" id="join-back">رجوع</button>
@@ -592,7 +592,7 @@ function bindCreate(){
 }
 function syncCreateNote(){
   var per = Math.floor(TOTAL_QUESTIONS / cPlayers);
-  $('create-note').textContent = '١٢٠ سؤال — '+ar(per)+' لكل طالبة ('+ar(cPlayers)+' لاعبات)';
+  $('create-note').textContent = '١٢٠ سؤال — '+ar(per)+' لكل لاعب ('+ar(cPlayers)+' لاعبين)';
 }
 
 function pickSlots(n, per){
@@ -630,14 +630,14 @@ function doCreate(){
   }).then(function(){ btn.disabled=false; });
 }
 
-/* ---------- دخول طالبة ---------- */
+/* ---------- دخول لاعب ---------- */
 function bindJoin(){
   $('do-join').onclick = function(){
     err('join-err','');
     var code = ($('join-code').value||'').replace(/\D/g,'');
     var name = ($('join-name').value||'').trim();
-    if(code.length!==4){ err('join-err','اكتبي كود الغرفة (٤ أرقام)'); return; }
-    if(name.length<2){ err('join-err','اكتبي اسمك'); return; }
+    if(code.length!==4){ err('join-err','اكتب كود الغرفة (٤ أرقام)'); return; }
+    if(name.length<2){ err('join-err','اكتب اسمك'); return; }
     var btn=$('do-join'); btn.disabled=true;
     rpc('join',{ room:code, name:name }).then(function(d){
       S.room = code; S.token = d.token; S.admin = !!d.admin;
@@ -702,7 +702,7 @@ function renderLobby(){
   });
   for(var i=st.players.length;i<st.maxPlayers;i++){
     var li2=document.createElement('li'); li2.className='waiting';
-    li2.innerHTML='<span class="dot" style="background:#ddd"></span><span>في انتظار الباقي…</span>';
+    li2.innerHTML='<span class="dot" style="background:#ddd"></span><span>في انتظار باقي اللاعبين…</span>';
     ul.appendChild(li2);
   }
   var isAdmin = !!(st.me && st.me.admin);
@@ -710,7 +710,7 @@ function renderLobby(){
   $('start-note').style.display = isAdmin ? 'block' : 'none';
   $('copy-link').style.display = isAdmin ? 'block' : 'none';
   $('do-start').disabled = st.players.length < 2;
-  $('wait-note').textContent = st.players.length < 2 ? 'محتاجين لاعبتين على الأقل.' : 'كل اللاعبات دخلوا؟ اضغطي «ابدأ اللعبة».';
+  $('wait-note').textContent = st.players.length < 2 ? 'محتاجين لاعبين على الأقل.' : 'كل اللاعبين دخلوا؟ اضغط «ابدأ اللعبة».';
   if(isAdmin) $('do-start').onclick = doStart;
 }
 
@@ -836,7 +836,7 @@ function renderResults(){
       '<div class="val" style="color:'+col+'"><b>'+ar(r.score)+'</b><span>من '+ar(r.total)+' · '+ar(r.pct)+'%</span></div>';
     pod.appendChild(d);
   });
-  $('res-sub').textContent = st.finishReason==='time' ? 'خلص وقت اللعبة ⏰ — دي النتايج لحد دلوقتي' : 'كل اللاعبات خلصوا أسئلتهم 🎉';
+  $('res-sub').textContent = st.finishReason==='time' ? 'خلص وقت اللعبة ⏰ — دي النتايج لحد دلوقتي' : 'كل اللاعبين خلصوا أسئلتهم 🎉';
   var isAdmin = !!(st.me && st.me.admin);
   $('new-game').style.display = isAdmin ? 'block' : 'none';
   $('new-game').onclick = function(){
@@ -864,7 +864,7 @@ function renderLog(st){
   }
   var txt = resultsText(st);
   box.innerHTML =
-    '<div class="verdict on no" style="margin-top:0">⚠️ مش قادرين نسجل النتايج في الشيت دلوقتي. انسخي النتيجة وابعتيها.</div>'+
+    '<div class="verdict on no" style="margin-top:0">⚠️ مش قادرين نسجل النتايج في الشيت دلوقتي. انسخ النتيجة وابعتها.</div>'+
     '<button class="btn ghost" id="btn-copy">📋 انسخ النتيجة</button>'+
     '<a class="btn" id="btn-wa" style="text-align:center;text-decoration:none" target="_blank" rel="noopener">💬 أرسل على واتساب</a>';
   $('btn-wa').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
@@ -877,7 +877,7 @@ function renderLog(st){
 function fallbackCopy(txt){
   var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
   document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); toast('اتنسخت ✅'); }catch(e){ toast('انسخيها يدوي'); }
+  try{ document.execCommand('copy'); toast('اتنسخت ✅'); }catch(e){ toast('انسخها يدوي'); }
   document.body.removeChild(ta);
 }
 
