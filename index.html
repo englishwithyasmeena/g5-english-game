@@ -685,10 +685,14 @@ function applyState(first){
 }
 
 /* ---------- اللوبي ---------- */
+function shareLink(room){
+  var base = location.origin + location.pathname;
+  return base + '?room=' + room;
+}
 function renderLobby(){
   var st = S.st;
   $('room-code').textContent = st.room;
-  $('room-link').textContent = st.link || '';
+  $('room-link').textContent = shareLink(st.room);
   $('joined-count').textContent = ar(st.players.length)+' من '+ar(st.maxPlayers);
   var ul = $('players-list'); ul.innerHTML='';
   st.players.forEach(function(p,i){
